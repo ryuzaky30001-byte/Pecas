@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mensaje</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #0b0b0f, #000000);
+    color: #eaeaea;
+    font-family: 'Georgia', serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .container { max-width: 700px; text-align: center; padding: 20px; }
+  h1 { font-size: 18px; letter-spacing: 3px; opacity: 0.7; margin-bottom: 20px; }
+  .poema { font-size: 18px; line-height: 1.8; opacity: 0; transform: translateY(20px); transition: all 2.5s ease; }
+  .poema.visible { opacity: 1; transform: translateY(0); }
+  button { margin-top: 25px; padding: 12px 20px; background: transparent; border: 1px solid #eaeaea; color: #eaeaea; cursor: pointer; border-radius: 8px; font-family: inherit; }
+  button:hover { background: #eaeaea; color: #000; }
+  .note { font-size: 12px; opacity: 0.5; margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>...</h1>
+  <div class="poema" id="poema">
+    Y en este último gesto de amor,<br>
+    te libero de mi barco en llamas…<br><br>
+    te dejo ir antes de que el fuego alcance tu nombre<br>
+    y la marea borre lo que fuimos.<br><br>
+    No es falta de amor,<br>
+    es todo lo contrario:<br>
+    te salvo de naufragar en mis sombras,<br>
+    aunque eso signifique quedarme ardiendo en ellas.<br><br>
+    Que el mar te lleve a aguas tranquilas,<br>
+    mientras yo me hundo<br>
+    con lo que fui…<br>
+    y con todo lo que nunca supe ser.
+  </div>
+  
+  <button id="btnPlay" onclick="iniciarTodo()">Reproducir mensaje</button>
+
+  <div class="note">El audio comenzará al presionar el botón</div>
+</div>
+
+<iframe id="music" width="0" height="0" 
+  src="https://www.youtube.com/embed/UedwurPJFN0?enablejsapi=1" 
+  allow="autoplay" 
+  style="display:none;">
+</iframe>
+
+<script>
+function iniciarTodo() {
+  // Mostramos el texto
+  document.getElementById('poema').classList.add('visible');
+  
+  // Ocultamos el botón para que no estorbe
+  document.getElementById('btnPlay').style.visibility = 'hidden';
+  
+  // Forzamos la reproducción de YouTube añadiendo autoplay al SRC
+  var iframe = document.getElementById('music');
+  var src = iframe.src;
+  iframe.src = src + "&autoplay=1";
+}
+</script>
+
+</body>
+</html>
